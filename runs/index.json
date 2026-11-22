@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-11-22-956dfee6e4",
+  "date": "2026-11-22 13:49:23 UTC",
+  "charm": "956dfee6e4",
+  "reconverse": "b98099f43b",
+  "shapes": "1 2",
+  "compiler": "/usr/bin/clang++ (Ubuntu clang version 21.1.8 (6ubuntu1))",
+  "run_url": "https://github.com/charmplusplus/charm/actions/runs/45029209625",
+  "html": true,
+  "headline": {
+   "charm_all": {
+    "ci": {
+     "lines": "43.0%",
+     "functions": "28.7%",
+     "regions": "40.2%",
+     "lines_covered": "41046 / 95421"
+    },
+    "ci+all": {
+     "lines": "44.5%",
+     "functions": "30.4%",
+     "regions": "41.6%",
+     "lines_covered": "42488 / 95468"
+    },
+    "ci+all+ex": {
+     "lines": "45.8%",
+     "functions": "33.0%",
+     "regions": "42.5%",
+     "lines_covered": "43769 / 95467"
+    }
+   },
+   "charm_hand": {
+    "ci": {
+     "lines": "55.9%",
+     "functions": "34.6%",
+     "regions": "47.9%",
+     "lines_covered": "30348 / 54285"
+    },
+    "ci+all": {
+     "lines": "57.8%",
+     "functions": "36.9%",
+     "regions": "49.4%",
+     "lines_covered": "31405 / 54332"
+    },
+    "ci+all+ex": {
+     "lines": "59.0%",
+     "functions": "40.2%",
+     "regions": "50.2%",
+     "lines_covered": "32051 / 54331"
+    }
+   },
+   "reconverse": {
+    "ci": {
+     "lines": "54.7%",
+     "functions": "57.7%",
+     "regions": "55.8%",
+     "lines_covered": "4875 / 8907"
+    },
+    "ci+all": {
+     "lines": "56.2%",
+     "functions": "59.7%",
+     "regions": "57.4%",
+     "lines_covered": "5007 / 8907"
+    },
+    "ci+all+ex": {
+     "lines": "56.7%",
+     "functions": "60.3%",
+     "regions": "57.6%",
+     "lines_covered": "5046 / 8907"
+    }
+   }
+  }
+ },
+ {
   "id": "2026-11-15-db8320b08d",
   "date": "2026-11-15 13:11:32 UTC",
   "charm": "db8320b08d",
