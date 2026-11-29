@@ -1,0 +1,6 @@
+date: 2026-11-29 14:47:21 UTC
+charm: 4be5988a74
+reconverse: cdbc604650
+compiler: /usr/bin/clang++ (Ubuntu clang version 21.1.8 (6ubuntu1))
+build: /home/runner/work/charm/charm/reconverse-linux-x86_64-clang
+shapes: 1 2
