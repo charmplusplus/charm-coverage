@@ -1,0 +1,6 @@
+Summary ck (src/ck-core) (56 files):
+	lines......: 78.7% (14888 of 18916 lines)
+	functions..: 77.7% (1761 of 2265 functions)
+Summary conv (contrib/reconverse/src) (48 files):
+	lines......: 45.8% (5167 of 11277 lines)
+	functions..: 52.5% (556 of 1060 functions)

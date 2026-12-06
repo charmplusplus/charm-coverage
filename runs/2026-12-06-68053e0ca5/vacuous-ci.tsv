@@ -1,0 +1,3 @@
+tests/charm++/cxx_standard	run1p	ran nothing: the test target started no program
+tests/charm++/cxx_standard	run2p	ran nothing: the test target started no program
+tests/charm++/dynamic_insertion_deletion	run2p	ran nothing: testrun skipped every run (PEs not divisible by 2)
