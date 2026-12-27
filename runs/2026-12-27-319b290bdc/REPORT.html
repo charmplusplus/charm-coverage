@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coverage 2026-12-27, charm 319b290bdc</title>
+<style>
+body { font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+       max-width: 72em; margin: 2em auto; padding: 0 1em; color: #222; }
+h1 { font-size: 1.6em; } h2 { font-size: 1.25em; margin-top: 2em; } h3 { font-size: 1.05em; }
+table { border-collapse: collapse; margin: 0.6em 0; font-size: 0.93em; }
+th, td { border: 1px solid #ccc; padding: 0.2em 0.6em; text-align: left; white-space: nowrap; }
+th { background: #f0f0f0; } td.num { text-align: right; }
+pre { background: #f6f6f6; padding: 0.6em; overflow-x: auto; font-size: 0.9em; }
+code { background: #f6f6f6; padding: 0 0.2em; }
+nav { color: #666; margin-bottom: 1em; } nav a { color: #246; }
+.big { font-size: 2em; font-weight: bold; margin-right: 1.2em; }
+.lbl { color: #666; font-size: 0.85em; display: block; }
+.muted { color: #666; font-size: 0.9em; }
+</style></head>
+<body>
+<nav><a href="../../index.html">All runs</a> &middot; <a href="html/index.html">Per-file HTML view</a></nav>
+<h1>Charm++ and reconverse coverage</h1>
+<pre>date: 2026-12-27 12:23:57 UTC
+charm: 319b290bdc
+reconverse: abf07cb11c
+compiler: /usr/bin/clang++ (Ubuntu clang version 21.1.8 (6ubuntu1))
+build: /home/runner/work/charm/charm/reconverse-linux-x86_64-clang
+shapes: 1 2</pre>
+<p>Tiers run: ci (90 directories, 2635 s); all (34 directories, 273 s); ex (83 directories, 790 s). Measured over 240 binaries (every test and example program built, plus libreconverse). Charm++ libraries are static: a source no program links does not count at all (see "Compiled sources absent from every binary").</p>
+<h2>Headline</h2>
+<p><strong>Charm++, all files (src/ and generated .decl.h/.def.h)</strong></p>
+<table>
+<tr><th>tier</th><th>lines covered / total</th><th>lines %</th><th>functions covered / total</th><th>functions %</th><th>regions covered / total</th><th>regions %</th></tr>
+<tr><td>ci</td><td>50936 / 111789</td><td>45.6%</td><td>8661 / 30870</td><td>28.1%</td><td>35394 / 79991</td><td>44.2%</td></tr>
+<tr><td>ci+all</td><td>52295 / 111836</td><td>46.8%</td><td>9037 / 30872</td><td>29.3%</td><td>36311 / 80046</td><td>45.4%</td></tr>
+<tr><td>ci+all+ex</td><td>53418 / 111836</td><td>47.8%</td><td>9684 / 30872</td><td>31.4%</td><td>36823 / 80047</td><td>46.0%</td></tr>
+</table>
+<p><strong>Charm++, hand-written files only (no .decl.h/.def.h)</strong></p>
+<table>
+<tr><th>tier</th><th>lines covered / total</th><th>lines %</th><th>functions covered / total</th><th>functions %</th><th>regions covered / total</th><th>regions %</th></tr>
+<tr><td>ci</td><td>37586 / 63701</td><td>59.0%</td><td>6334 / 19973</td><td>31.7%</td><td>30937 / 59275</td><td>52.2%</td></tr>
+<tr><td>ci+all</td><td>38566 / 63748</td><td>60.5%</td><td>6644 / 19975</td><td>33.3%</td><td>31688 / 59330</td><td>53.4%</td></tr>
+<tr><td>ci+all+ex</td><td>39052 / 63748</td><td>61.3%</td><td>7138 / 19975</td><td>35.7%</td><td>31993 / 59330</td><td>53.9%</td></tr>
+</table>
+<p><strong>Reconverse (contrib/reconverse)</strong></p>
+<table>
+<tr><th>tier</th><th>lines covered / total</th><th>lines %</th><th>functions covered / total</th><th>functions %</th><th>regions covered / total</th><th>regions %</th></tr>
+<tr><td>ci</td><td>5995 / 14158</td><td>42.3%</td><td>610 / 1306</td><td>46.7%</td><td>6041 / 13058</td><td>46.3%</td></tr>
+<tr><td>ci+all</td><td>6132 / 14158</td><td>43.3%</td><td>629 / 1306</td><td>48.2%</td><td>6178 / 13058</td><td>47.3%</td></tr>
+<tr><td>ci+all+ex</td><td>6167 / 14158</td><td>43.6%</td><td>633 / 1306</td><td>48.5%</td><td>6196 / 13058</td><td>47.4%</td></tr>
+</table>
+<p><strong>Charm++ and reconverse together, hand-written only</strong></p>
+<table>
+<tr><th>tier</th><th>lines covered / total</th><th>lines %</th><th>functions covered / total</th><th>functions %</th><th>regions covered / total</th><th>regions %</th></tr>
+<tr><td>ci</td><td>43581 / 77859</td><td>56.0%</td><td>6944 / 21279</td><td>32.6%</td><td>36978 / 72333</td><td>51.1%</td></tr>
+<tr><td>ci+all</td><td>44698 / 77906</td><td>57.4%</td><td>7273 / 21281</td><td>34.2%</td><td>37866 / 72388</td><td>52.3%</td></tr>
+<tr><td>ci+all+ex</td><td>45219 / 77906</td><td>58.0%</td><td>7771 / 21281</td><td>36.5%</td><td>38189 / 72388</td><td>52.8%</td></tr>
+</table>
+<p><code>ck-convcore-summary</code> over the ci+all+ex lcov export (src/ck-core and contrib/reconverse/src, source paths only):</p>
+<pre>Summary ck (src/ck-core) (61 files):
+	lines......: 71.2% (16228 of 22786 lines)
+	functions..: 72.3% (1902 of 2632 functions)
+Summary conv (contrib/reconverse/src) (51 files):
+	lines......: 43.0% (5859 of 13622 lines)
+	functions..: 49.3% (615 of 1247 functions)</pre>
+<h2>Per directory (ci+all+ex; ci for reference)</h2>
+<table>
+<tr><th>directory</th><th>files</th><th>ci+all+ex lines covered / total</th><th>ci+all+ex %</th><th>ci lines covered / total</th><th>ci %</th></tr>
+<tr><td>BUILD (generated in the build directory)</td><td>2</td><td>3 / 3</td><td>100.0%</td><td>3 / 3</td><td>100.0%</td></tr>
+<tr><td>src/ck-core</td><td>95</td><td>22644 / 42629</td><td>53.1%</td><td>22539 / 42630</td><td>52.9%</td></tr>
+<tr><td>src/ck-cp</td><td>2</td><td>0 / 278</td><td>0.0%</td><td>0 / 278</td><td>0.0%</td></tr>
+<tr><td>src/ck-ldb</td><td>96</td><td>16288 / 30733</td><td>53.0%</td><td>16257 / 30733</td><td>52.9%</td></tr>
+<tr><td>src/ck-perf</td><td>17</td><td>2250 / 7607</td><td>29.6%</td><td>2249 / 7607</td><td>29.6%</td></tr>
+<tr><td>src/conv-ccs</td><td>2</td><td>28 / 293</td><td>9.6%</td><td>28 / 293</td><td>9.6%</td></tr>
+<tr><td>src/conv-core</td><td>10</td><td>965 / 4264</td><td>22.6%</td><td>436 / 4216</td><td>10.3%</td></tr>
+<tr><td>src/conv-ldb</td><td>1</td><td>0 / 9</td><td>0.0%</td><td>0 / 9</td><td>0.0%</td></tr>
+<tr><td>src/conv-perf</td><td>7</td><td>94 / 613</td><td>15.3%</td><td>94 / 613</td><td>15.3%</td></tr>
+<tr><td>src/libs/ck-libs/NDMeshStreamer</td><td>6</td><td>913 / 2294</td><td>39.8%</td><td>0 / 2294</td><td>0.0%</td></tr>
+<tr><td>src/libs/ck-libs/allGather</td><td>3</td><td>631 / 1470</td><td>42.9%</td><td>0 / 1470</td><td>0.0%</td></tr>
+<tr><td>src/libs/ck-libs/completion</td><td>3</td><td>569 / 1146</td><td>49.7%</td><td>567 / 1146</td><td>49.5%</td></tr>
+<tr><td>src/libs/ck-libs/io</td><td>7</td><td>2885 / 6602</td><td>43.7%</td><td>2885 / 6602</td><td>43.7%</td></tr>
+<tr><td>src/libs/ck-libs/metis</td><td>40</td><td>2860 / 5878</td><td>48.7%</td><td>2860 / 5878</td><td>48.7%</td></tr>
+<tr><td>src/util</td><td>27</td><td>3288 / 8017</td><td>41.0%</td><td>3018 / 8017</td><td>37.6%</td></tr>
+<tr><td>contrib/reconverse/include</td><td>8</td><td>278 / 437</td><td>63.6%</td><td>262 / 437</td><td>60.0%</td></tr>
+<tr><td>contrib/reconverse/src</td><td>51</td><td>5889 / 13721</td><td>42.9%</td><td>5733 / 13721</td><td>41.8%</td></tr>
+</table>
+<h3>Per file: src/ck-core</h3>
+<table>
+<tr><th>file</th><th>ci covered / total</th><th>ci %</th><th>ci+all+ex covered / total</th><th>ci+all+ex %</th></tr>
+<tr><td>CkArray.decl.h [gen]</td><td>201 / 482</td><td>41.7%</td><td>202 / 482</td><td>41.9%</td></tr>
+<tr><td>CkArray.def.h [gen]</td><td>684 / 2240</td><td>30.5%</td><td>684 / 2240</td><td>30.5%</td></tr>
+<tr><td>CkCallback.decl.h [gen]</td><td>52 / 187</td><td>27.8%</td><td>52 / 187</td><td>27.8%</td></tr>
+<tr><td>CkCallback.def.h [gen]</td><td>260 / 846</td><td>30.7%</td><td>260 / 846</td><td>30.7%</td></tr>
+<tr><td>CkCheckpoint.decl.h [gen]</td><td>90 / 314</td><td>28.7%</td><td>90 / 314</td><td>28.7%</td></tr>
+<tr><td>CkCheckpoint.def.h [gen]</td><td>330 / 909</td><td>36.3%</td><td>330 / 909</td><td>36.3%</td></tr>
+<tr><td>CkCheckpointStatus.decl.h [gen]</td><td>3 / 12</td><td>25.0%</td><td>3 / 12</td><td>25.0%</td></tr>
+<tr><td>CkCheckpointStatus.def.h [gen]</td><td>4 / 39</td><td>10.3%</td><td>4 / 39</td><td>10.3%</td></tr>
+<tr><td>CkDyn.decl.h [gen]</td><td>67 / 198</td><td>33.8%</td><td>67 / 198</td><td>33.8%</td></tr>
+<tr><td>CkDyn.def.h [gen]</td><td>348 / 1110</td><td>31.4%</td><td>348 / 1110</td><td>31.4%</td></tr>
+<tr><td>CkFutures.decl.h [gen]</td><td>38 / 177</td><td>21.5%</td><td>38 / 177</td><td>21.5%</td></tr>
+<tr><td>CkFutures.def.h [gen]</td><td>116 / 238</td><td>48.7%</td><td>116 / 238</td><td>48.7%</td></tr>
+<tr><td>CkLocation.decl.h [gen]</td><td>188 / 1612</td><td>11.7%</td><td>191 / 1612</td><td>11.8%</td></tr>
+<tr><td>CkLocation.def.h [gen]</td><td>889 / 2102</td><td>42.3%</td><td>889 / 2102</td><td>42.3%</td></tr>
+<tr><td>CkMarshall.decl.h [gen]</td><td>4 / 13</td><td>30.8%</td><td>4 / 13</td><td>30.8%</td></tr>
+<tr><td>CkMarshall.def.h [gen]</td><td>40 / 55</td><td>72.7%</td><td>40 / 55</td><td>72.7%</td></tr>
+<tr><td>CkMemCheckpoint.decl.h [gen]</td><td>0 / 412</td><td>0.0%</td><td>0 / 412</td><td>0.0%</td></tr>
+<tr><td>CkMemCheckpoint.def.h [gen]</td><td>0 / 2544</td><td>0.0%</td><td>0 / 2544</td><td>0.0%</td></tr>
+<tr><td>CkMulticast.decl.h [gen]</td><td>80 / 241</td><td>33.2%</td><td>80 / 241</td><td>33.2%</td></tr>
+<tr><td>CkMulticast.def.h [gen]</td><td>472 / 1704</td><td>27.7%</td><td>472 / 1704</td><td>27.7%</td></tr>
+<tr><td>CkReduction.decl.h [gen]</td><td>133 / 587</td><td>22.7%</td><td>133 / 587</td><td>22.7%</td></tr>
+<tr><td>CkReduction.def.h [gen]</td><td>265 / 741</td><td>35.8%</td><td>265 / 741</td><td>35.8%</td></tr>
+<tr><td>CkSyncBarrier.decl.h [gen]</td><td>40 / 161</td><td>24.8%</td><td>40 / 161</td><td>24.8%</td></tr>
+<tr><td>CkSyncBarrier.def.h [gen]</td><td>139 / 390</td><td>35.6%</td><td>139 / 390</td><td>35.6%</td></tr>
+<tr><td>XArraySectionReducer.h</td><td>52 / 55</td><td>94.5%</td><td>52 / 55</td><td>94.5%</td></tr>
+<tr><td>charm++.h</td><td>243 / 418</td><td>58.1%</td><td>256 / 418</td><td>61.2%</td></tr>
+<tr><td>charm.h</td><td>52 / 56</td><td>92.9%</td><td>52 / 56</td><td>92.9%</td></tr>
+<tr><td>ck.C</td><td>1423 / 1726</td><td>82.4%</td><td>1431 / 1726</td><td>82.9%</td></tr>
+<tr><td>ck.h</td><td>72 / 102</td><td>70.6%</td><td>72 / 102</td><td>70.6%</td></tr>
+<tr><td>ckarray.C</td><td>1284 / 1583</td><td>81.1%</td><td>1284 / 1583</td><td>81.1%</td></tr>
+<tr><td>ckarray.h</td><td>280 / 369</td><td>75.9%</td><td>280 / 369</td><td>75.9%</td></tr>
+<tr><td>ckarrayindex.h</td><td>195 / 244</td><td>79.9%</td><td>196 / 244</td><td>80.3%</td></tr>
+<tr><td>ckarrayoptions.C</td><td>176 / 179</td><td>98.3%</td><td>176 / 179</td><td>98.3%</td></tr>
+<tr><td>ckarrayoptions.h</td><td>123 / 167</td><td>73.7%</td><td>123 / 167</td><td>73.7%</td></tr>
+<tr><td>ckcallback-ccs.h</td><td>2 / 3</td><td>66.7%</td><td>2 / 3</td><td>66.7%</td></tr>
+<tr><td>ckcallback.C</td><td>420 / 464</td><td>90.5%</td><td>420 / 464</td><td>90.5%</td></tr>
+<tr><td>ckcallback.h</td><td>199 / 232</td><td>85.8%</td><td>199 / 232</td><td>85.8%</td></tr>
+<tr><td>ckcheckpoint.C</td><td>555 / 650</td><td>85.4%</td><td>555 / 650</td><td>85.4%</td></tr>
+<tr><td>ckcheckpoint.h</td><td>7 / 8</td><td>87.5%</td><td>7 / 8</td><td>87.5%</td></tr>
+<tr><td>ckcoro.h</td><td>863 / 926</td><td>93.2%</td><td>863 / 926</td><td>93.2%</td></tr>
+<tr><td>ckcoro_core.h</td><td>67 / 94</td><td>71.3%</td><td>67 / 94</td><td>71.3%</td></tr>
+<tr><td>ckdyn-impl.h</td><td>11 / 11</td><td>100.0%</td><td>11 / 11</td><td>100.0%</td></tr>
+<tr><td>ckdyn.C</td><td>1954 / 2444</td><td>80.0%</td><td>1954 / 2444</td><td>80.0%</td></tr>
+<tr><td>ckdyn.h</td><td>7 / 7</td><td>100.0%</td><td>7 / 7</td><td>100.0%</td></tr>
+<tr><td>ckfutures.C</td><td>334 / 354</td><td>94.4%</td><td>334 / 354</td><td>94.4%</td></tr>
+<tr><td>ckfutures.h</td><td>73 / 79</td><td>92.4%</td><td>73 / 79</td><td>92.4%</td></tr>
+<tr><td>cklocation.C</td><td>2848 / 3332</td><td>85.5%</td><td>2869 / 3332</td><td>86.1%</td></tr>
+<tr><td>cklocation.h</td><td>166 / 179</td><td>92.7%</td><td>166 / 179</td><td>92.7%</td></tr>
+<tr><td>cklocnode.C</td><td>376 / 445</td><td>84.5%</td><td>376 / 445</td><td>84.5%</td></tr>
+<tr><td>cklocnode.h</td><td>13 / 14</td><td>92.9%</td><td>13 / 14</td><td>92.9%</td></tr>
+<tr><td>cklocrec.h</td><td>16 / 16</td><td>100.0%</td><td>16 / 16</td><td>100.0%</td></tr>
+<tr><td>ckmarshall.h</td><td>8 / 8</td><td>100.0%</td><td>8 / 8</td><td>100.0%</td></tr>
+<tr><td>ckmemcheckpoint.C</td><td>4 / 682</td><td>0.6%</td><td>4 / 682</td><td>0.6%</td></tr>
+<tr><td>ckmemcheckpoint.h</td><td>0 / 66</td><td>0.0%</td><td>0 / 66</td><td>0.0%</td></tr>
+<tr><td>ckmessage.h</td><td>2 / 2</td><td>100.0%</td><td>2 / 2</td><td>100.0%</td></tr>
+<tr><td>ckmigratable.h</td><td>7 / 14</td><td>50.0%</td><td>7 / 14</td><td>50.0%</td></tr>
+<tr><td>ckmulticast.C</td><td>977 / 1110</td><td>88.0%</td><td>979 / 1110</td><td>88.2%</td></tr>
+<tr><td>ckmulticast.h</td><td>10 / 11</td><td>90.9%</td><td>10 / 11</td><td>90.9%</td></tr>
+<tr><td>ckobjQ.h</td><td>0 / 9</td><td>0.0%</td><td>0 / 9</td><td>0.0%</td></tr>
+<tr><td>ckpersistent-impl.h</td><td>0 / 31</td><td>0.0%</td><td>0 / 31</td><td>0.0%</td></tr>
+<tr><td>ckpersistent.C</td><td>136 / 2685</td><td>5.1%</td><td>136 / 2685</td><td>5.1%</td></tr>
+<tr><td>ckpersistent.h</td><td>1 / 25</td><td>4.0%</td><td>1 / 25</td><td>4.0%</td></tr>
+<tr><td>ckrdma.C</td><td>1461 / 1596</td><td>91.5%</td><td>1476 / 1596</td><td>92.5%</td></tr>
+<tr><td>ckrdma.h</td><td>102 / 115</td><td>88.7%</td><td>103 / 115</td><td>89.6%</td></tr>
+<tr><td>ckreduction.C</td><td>1129 / 1523</td><td>74.1%</td><td>1157 / 1523</td><td>76.0%</td></tr>
+<tr><td>ckreduction.h</td><td>71 / 110</td><td>64.5%</td><td>73 / 110</td><td>66.4%</td></tr>
+<tr><td>ckrescale.C</td><td>19 / 108</td><td>17.6%</td><td>19 / 108</td><td>17.6%</td></tr>
+<tr><td>ckrescale.h</td><td>3 / 4</td><td>75.0%</td><td>3 / 4</td><td>75.0%</td></tr>
+<tr><td>cksection.h</td><td>28 / 33</td><td>84.8%</td><td>28 / 33</td><td>84.8%</td></tr>
+<tr><td>ckstream.h</td><td>43 / 65</td><td>66.2%</td><td>43 / 65</td><td>66.2%</td></tr>
+<tr><td>cksyncbarrier.C</td><td>161 / 167</td><td>96.4%</td><td>161 / 167</td><td>96.4%</td></tr>
+<tr><td>cksyncbarrier.h</td><td>29 / 31</td><td>93.5%</td><td>29 / 31</td><td>93.5%</td></tr>
+<tr><td>debug-charm.C</td><td>1 / 8</td><td>12.5%</td><td>1 / 8</td><td>12.5%</td></tr>
+<tr><td>debug-charm.h</td><td>0 / 5</td><td>0.0%</td><td>0 / 5</td><td>0.0%</td></tr>
+<tr><td>debug-message.C</td><td>44 / 105</td><td>41.9%</td><td>44 / 105</td><td>41.9%</td></tr>
+<tr><td>envelope.h</td><td>205 / 226</td><td>90.7%</td><td>205 / 226</td><td>90.7%</td></tr>
+<tr><td>init.C</td><td>755 / 942</td><td>80.1%</td><td>755 / 942</td><td>80.1%</td></tr>
+<tr><td>init.h</td><td>89 / 100</td><td>89.0%</td><td>89 / 100</td><td>89.0%</td></tr>
+<tr><td>main.C</td><td>3 / 3</td><td>100.0%</td><td>3 / 3</td><td>100.0%</td></tr>
+<tr><td>middle-conv.h</td><td>27 / 43</td><td>62.8%</td><td>27 / 43</td><td>62.8%</td></tr>
+<tr><td>mpi-interoperate.C</td><td>88 / 201</td><td>43.8%</td><td>88 / 201</td><td>43.8%</td></tr>
+<tr><td>msgalloc.C</td><td>104 / 109</td><td>95.4%</td><td>104 / 109</td><td>95.4%</td></tr>
+<tr><td>objid.h</td><td>25 / 30</td><td>83.3%</td><td>25 / 30</td><td>83.3%</td></tr>
+<tr><td>qd.C</td><td>156 / 181</td><td>86.2%</td><td>156 / 181</td><td>86.2%</td></tr>
+<tr><td>qd.h</td><td>44 / 49</td><td>89.8%</td><td>44 / 49</td><td>89.8%</td></tr>
+<tr><td>readonly.h</td><td>41 / 47</td><td>87.2%</td><td>41 / 47</td><td>87.2%</td></tr>
+<tr><td>register.C</td><td>91 / 128</td><td>71.1%</td><td>94 / 128</td><td>73.4%</td></tr>
+<tr><td>register.h</td><td>55 / 84</td><td>65.5%</td><td>62 / 83</td><td>74.7%</td></tr>
+<tr><td>sdag.C</td><td>11 / 14</td><td>78.6%</td><td>11 / 14</td><td>78.6%</td></tr>
+<tr><td>sdag.h</td><td>192 / 230</td><td>83.5%</td><td>192 / 230</td><td>83.5%</td></tr>
+<tr><td>stats.h</td><td>31 / 71</td><td>43.7%</td><td>31 / 71</td><td>43.7%</td></tr>
+<tr><td>waitqd.C</td><td>32 / 32</td><td>100.0%</td><td>32 / 32</td><td>100.0%</td></tr>
+<tr><td>waitqd.decl.h [gen]</td><td>20 / 42</td><td>47.6%</td><td>20 / 42</td><td>47.6%</td></tr>
+<tr><td>waitqd.def.h [gen]</td><td>79 / 113</td><td>69.9%</td><td>79 / 113</td><td>69.9%</td></tr>
+<tr><td>waitqd.h</td><td>1 / 1</td><td>100.0%</td><td>1 / 1</td><td>100.0%</td></tr>
+</table>
+<h3>Per file: contrib/reconverse/src</h3>
+<table>
+<tr><th>file</th><th>ci covered / total</th><th>ci %</th><th>ci+all+ex covered / total</th><th>ci+all+ex %</th></tr>
+<tr><td>backtrace.cpp</td><td>55 / 111</td><td>49.5%</td><td>55 / 111</td><td>49.5%</td></tr>
+<tr><td>barrier.h</td><td>11 / 18</td><td>61.1%</td><td>11 / 18</td><td>61.1%</td></tr>
+<tr><td>ccs/ccs-auth.cpp</td><td>17 / 137</td><td>12.4%</td><td>17 / 137</td><td>12.4%</td></tr>
+<tr><td>ccs/ccs-client.cpp</td><td>96 / 244</td><td>39.3%</td><td>96 / 244</td><td>39.3%</td></tr>
+<tr><td>ccs/ccs-server.cpp</td><td>114 / 292</td><td>39.0%</td><td>114 / 292</td><td>39.0%</td></tr>
+<tr><td>ccs/conv-ccs.cpp</td><td>135 / 297</td><td>45.5%</td><td>135 / 297</td><td>45.5%</td></tr>
+<tr><td>ccs/middle-ccs.cpp</td><td>33 / 79</td><td>41.8%</td><td>33 / 79</td><td>41.8%</td></tr>
+<tr><td>ccs/sockRoutines.cpp</td><td>215 / 448</td><td>48.0%</td><td>215 / 448</td><td>48.0%</td></tr>
+<tr><td>cldb.cpp</td><td>13 / 16</td><td>81.2%</td><td>13 / 16</td><td>81.2%</td></tr>
+<tr><td>cldb.rand.cpp</td><td>127 / 138</td><td>92.0%</td><td>127 / 138</td><td>92.0%</td></tr>
+<tr><td>cmi-shmem-common.h</td><td>33 / 91</td><td>36.3%</td><td>33 / 91</td><td>36.3%</td></tr>
+<tr><td>cmirdmautils.cpp</td><td>87 / 93</td><td>93.5%</td><td>91 / 93</td><td>97.8%</td></tr>
+<tr><td>cmishm.cpp</td><td>0 / 99</td><td>0.0%</td><td>0 / 99</td><td>0.0%</td></tr>
+<tr><td>cmishmem.cpp</td><td>62 / 516</td><td>12.0%</td><td>62 / 516</td><td>12.0%</td></tr>
+<tr><td>collectives.cpp</td><td>484 / 540</td><td>89.6%</td><td>484 / 540</td><td>89.6%</td></tr>
+<tr><td>comm_backend/comm_backend_internal.cpp</td><td>163 / 272</td><td>59.9%</td><td>163 / 272</td><td>59.9%</td></tr>
+<tr><td>comm_backend/comm_backend_internal.h</td><td>2 / 45</td><td>4.4%</td><td>2 / 45</td><td>4.4%</td></tr>
+<tr><td>comm_backend/lci/comm_backend_lci.cpp</td><td>775 / 1182</td><td>65.6%</td><td>778 / 1182</td><td>65.8%</td></tr>
+<tr><td>comm_backend/lci/comm_backend_lci.h</td><td>9 / 17</td><td>52.9%</td><td>9 / 17</td><td>52.9%</td></tr>
+<tr><td>conv-conds.cpp</td><td>135 / 146</td><td>92.5%</td><td>140 / 146</td><td>95.9%</td></tr>
+<tr><td>conv-rdma.cpp</td><td>393 / 724</td><td>54.3%</td><td>417 / 724</td><td>57.6%</td></tr>
+<tr><td>conv-region-attach.cpp</td><td>20 / 392</td><td>5.1%</td><td>20 / 392</td><td>5.1%</td></tr>
+<tr><td>conv-region-device-native.cpp</td><td>1 / 1</td><td>100.0%</td><td>1 / 1</td><td>100.0%</td></tr>
+<tr><td>conv-region-device.cpp</td><td>41 / 526</td><td>7.8%</td><td>41 / 526</td><td>7.8%</td></tr>
+<tr><td>conv-region-internal.h</td><td>0 / 9</td><td>0.0%</td><td>0 / 9</td><td>0.0%</td></tr>
+<tr><td>conv-region-shm.cpp</td><td>17 / 592</td><td>2.9%</td><td>17 / 592</td><td>2.9%</td></tr>
+<tr><td>conv-region.cpp</td><td>118 / 1885</td><td>6.3%</td><td>118 / 1885</td><td>6.3%</td></tr>
+<tr><td>conv-taskq.cpp</td><td>0 / 49</td><td>0.0%</td><td>0 / 49</td><td>0.0%</td></tr>
+<tr><td>conv-topology.cpp</td><td>245 / 363</td><td>67.5%</td><td>245 / 363</td><td>67.5%</td></tr>
+<tr><td>convcore.cpp</td><td>954 / 1692</td><td>56.4%</td><td>968 / 1692</td><td>57.2%</td></tr>
+<tr><td>converse_internal.h</td><td>6 / 18</td><td>33.3%</td><td>6 / 18</td><td>33.3%</td></tr>
+<tr><td>cpuaffinity.cpp</td><td>14 / 37</td><td>37.8%</td><td>18 / 37</td><td>48.6%</td></tr>
+<tr><td>futures.cpp</td><td>4 / 70</td><td>5.7%</td><td>4 / 70</td><td>5.7%</td></tr>
+<tr><td>memory_usage.cpp</td><td>30 / 71</td><td>42.3%</td><td>30 / 71</td><td>42.3%</td></tr>
+<tr><td>mempool.C</td><td>370 / 489</td><td>75.7%</td><td>370 / 489</td><td>75.7%</td></tr>
+<tr><td>mempool.h</td><td>8 / 8</td><td>100.0%</td><td>8 / 8</td><td>100.0%</td></tr>
+<tr><td>msgmgr.cpp</td><td>0 / 91</td><td>0.0%</td><td>0 / 91</td><td>0.0%</td></tr>
+<tr><td>persist-comm.cpp</td><td>35 / 425</td><td>8.2%</td><td>35 / 425</td><td>8.2%</td></tr>
+<tr><td>queue.h</td><td>151 / 183</td><td>82.5%</td><td>151 / 183</td><td>82.5%</td></tr>
+<tr><td>queueing.cpp</td><td>87 / 102</td><td>85.3%</td><td>87 / 102</td><td>85.3%</td></tr>
+<tr><td>random.cpp</td><td>7 / 14</td><td>50.0%</td><td>8 / 14</td><td>57.1%</td></tr>
+<tr><td>rescale/rescale.cpp</td><td>8 / 34</td><td>23.5%</td><td>8 / 34</td><td>23.5%</td></tr>
+<tr><td>scheduler.cpp</td><td>83 / 103</td><td>80.6%</td><td>83 / 103</td><td>80.6%</td></tr>
+<tr><td>scheduler.h</td><td>2 / 2</td><td>100.0%</td><td>2 / 2</td><td>100.0%</td></tr>
+<tr><td>scheduler_old.cpp</td><td>0 / 237</td><td>0.0%</td><td>0 / 237</td><td>0.0%</td></tr>
+<tr><td>scheduler_randomized.cpp</td><td>76 / 76</td><td>100.0%</td><td>76 / 76</td><td>100.0%</td></tr>
+<tr><td>scheduler_registered.cpp</td><td>85 / 92</td><td>92.4%</td><td>85 / 92</td><td>92.4%</td></tr>
+<tr><td>scheduler_registry.cpp</td><td>51 / 96</td><td>53.1%</td><td>51 / 96</td><td>53.1%</td></tr>
+<tr><td>scheduler_take.h</td><td>59 / 59</td><td>100.0%</td><td>59 / 59</td><td>100.0%</td></tr>
+<tr><td>threads.cpp</td><td>282 / 480</td><td>58.8%</td><td>383 / 480</td><td>79.8%</td></tr>
+<tr><td>uFcontext.h</td><td>20 / 20</td><td>100.0%</td><td>20 / 20</td><td>100.0%</td></tr>
+</table>
+<h3>Lowest 30 files with more than 100 lines (ci+all+ex)</h3>
+<table>
+<tr><th>file</th><th>lines covered / total</th><th>%</th></tr>
+<tr><td>contrib/reconverse/src/scheduler_old.cpp</td><td>0 / 237</td><td>0.0%</td></tr>
+<tr><td>src/ck-core/CkMemCheckpoint.decl.h [gen]</td><td>0 / 412</td><td>0.0%</td></tr>
+<tr><td>src/ck-core/CkMemCheckpoint.def.h [gen]</td><td>0 / 2544</td><td>0.0%</td></tr>
+<tr><td>src/ck-cp/PathHistory.decl.h [gen]</td><td>0 / 182</td><td>0.0%</td></tr>
+<tr><td>src/ck-perf/TraceControlPoints.decl.h [gen]</td><td>0 / 137</td><td>0.0%</td></tr>
+<tr><td>src/ck-perf/trace-controlPoints.C</td><td>0 / 137</td><td>0.0%</td></tr>
+<tr><td>src/libs/ck-libs/metis/libmetis/mincover.c</td><td>0 / 161</td><td>0.0%</td></tr>
+<tr><td>src/libs/ck-libs/metis/libmetis/separator.c</td><td>0 / 106</td><td>0.0%</td></tr>
+<tr><td>src/libs/ck-libs/metis/libmetis/sfm.c</td><td>0 / 421</td><td>0.0%</td></tr>
+<tr><td>src/util/simd.h</td><td>0 / 161</td><td>0.0%</td></tr>
+<tr><td>src/ck-core/ckmemcheckpoint.C</td><td>4 / 682</td><td>0.6%</td></tr>
+<tr><td>contrib/reconverse/src/conv-region-shm.cpp</td><td>17 / 592</td><td>2.9%</td></tr>
+<tr><td>src/conv-perf/traceCore.C</td><td>13 / 355</td><td>3.7%</td></tr>
+<tr><td>src/conv-perf/charmProjections.C</td><td>7 / 160</td><td>4.4%</td></tr>
+<tr><td>src/ck-core/ckpersistent.C</td><td>136 / 2685</td><td>5.1%</td></tr>
+<tr><td>contrib/reconverse/src/conv-region-attach.cpp</td><td>20 / 392</td><td>5.1%</td></tr>
+<tr><td>contrib/reconverse/src/conv-region.cpp</td><td>118 / 1885</td><td>6.3%</td></tr>
+<tr><td>contrib/reconverse/src/conv-region-device.cpp</td><td>41 / 526</td><td>7.8%</td></tr>
+<tr><td>contrib/reconverse/src/persist-comm.cpp</td><td>35 / 425</td><td>8.2%</td></tr>
+<tr><td>src/conv-core/memory-gnu-internal.C</td><td>171 / 1851</td><td>9.2%</td></tr>
+<tr><td>src/conv-ccs/ccs-builtins.C</td><td>28 / 292</td><td>9.6%</td></tr>
+<tr><td>src/ck-ldb/GreedyCentralLB.decl.h [gen]</td><td>12 / 116</td><td>10.3%</td></tr>
+<tr><td>src/ck-ldb/MetisLB.decl.h [gen]</td><td>12 / 116</td><td>10.3%</td></tr>
+<tr><td>src/ck-ldb/RecBipartLB.decl.h [gen]</td><td>12 / 116</td><td>10.3%</td></tr>
+<tr><td>src/ck-core/CkLocation.decl.h [gen]</td><td>191 / 1612</td><td>11.8%</td></tr>
+<tr><td>src/libs/ck-libs/metis/libmetis/debug.c</td><td>36 / 303</td><td>11.9%</td></tr>
+<tr><td>contrib/reconverse/src/cmishmem.cpp</td><td>62 / 516</td><td>12.0%</td></tr>
+<tr><td>contrib/reconverse/src/ccs/ccs-auth.cpp</td><td>17 / 137</td><td>12.4%</td></tr>
+<tr><td>src/util/partitioning_strategies.C</td><td>40 / 305</td><td>13.1%</td></tr>
+<tr><td>src/ck-perf/TraceProjections.def.h [gen]</td><td>382 / 2469</td><td>15.5%</td></tr>
+</table>
+<h2>Compiled sources absent from every binary</h2>
+<p>116 of 265 source files the build compiles (from the CMake DependInfo.cmake lists; LCI and src/xlat-i, the host tool charmxi, left out) appear in no measured binary, either because no program links them or because they hold no instrumentable code in this configuration. They are in no denominator above.</p>
+<pre>BUILD/CMakeFiles/FortranCInterface/symbols/MYMODULE_mp_MYSUB-UPPER.c
+BUILD/CMakeFiles/FortranCInterface/symbols/MYSUB-UPPER.c
+BUILD/CMakeFiles/FortranCInterface/symbols/MY_MODULE_mp_MY_SUB-UPPER.c
+BUILD/CMakeFiles/FortranCInterface/symbols/MY_SUB-UPPER.c
+BUILD/CMakeFiles/FortranCInterface/symbols/_QMmy_modulePmy_sub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/_QMmymodulePmysub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/__module_my_module_my_sub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/__module_mymodule_mysub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/__my_module_MOD_my_sub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/__my_module_NMOD_my_sub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/__my_module__my_sub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/__mymodule_MOD_mysub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/__mymodule_NMOD_mysub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/__mymodule__mysub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/my_moduleSmy_sub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/my_module_MP_my_sub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/my_module_mp_my_sub_.c
+BUILD/CMakeFiles/FortranCInterface/symbols/my_module_my_sub_.c
+BUILD/CMakeFiles/FortranCInterface/symbols/my_sub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/my_subSmy_module_.c
+BUILD/CMakeFiles/FortranCInterface/symbols/my_sub_.c
+BUILD/CMakeFiles/FortranCInterface/symbols/my_sub__.c
+BUILD/CMakeFiles/FortranCInterface/symbols/mymoduleSmysub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/mymodule_MP_mysub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/mymodule_mp_mysub_.c
+BUILD/CMakeFiles/FortranCInterface/symbols/mymodule_mysub_.c
+BUILD/CMakeFiles/FortranCInterface/symbols/mysub.c
+BUILD/CMakeFiles/FortranCInterface/symbols/mysubSmymodule_.c
+BUILD/CMakeFiles/FortranCInterface/symbols/mysub_.c
+BUILD/include/commitid.C
+contrib/reconverse/tools/coordinator/coordinator.cpp
+src/ck-core/ckIgetControl.C
+src/ck-core/ckdevicechannel.C
+src/ck-core/ckrdmadevice.C
+src/ck-core/mpi-mainmodule.C
+src/ck-cp/API-generator/cp_effects.C
+src/ck-cp/arrayRedistributor.C
+src/ck-cp/controlPoints.C
+src/ck-cp/pathHistory.C
+src/ck-ldb/EveryLB.C
+src/ck-ldb/HybridBaseLB.C
+src/ck-ldb/LButil.C
+src/ck-ldb/Refiner.C
+src/ck-ldb/RefinerTemp.C
+src/ck-ldb/ScotchLB.C
+src/ck-ldb/TempAwareRefineLB.C
+src/ck-ldb/ckset.C
+src/ck-ldb/lbdbf.C
+src/ck-perf/trace-converse.C
+src/ck-perf/trace-counter.C
+src/ck-perf/trace-memory.C
+src/ck-perf/trace-projector.C
+src/ck-perf/trace-simple.C
+src/ck-perf/trace-summary.C
+src/ck-perf/tracec.C
+src/ck-perf/tracef.C
+src/ck-pics/picsautoperf.C
+src/ck-pics/picsautoperfAPI.C
+src/ck-pics/picsdecisiontree.C
+src/ck-pics/picstreenode.C
+src/ck-pics/trace-perf.C
+src/conv-perf/converseProjections.C
+src/conv-perf/machineProjections.C
+src/libs/ck-libs/ckloop/CkLoop.C
+src/libs/ck-libs/dummy/ckdummy.C
+src/libs/ck-libs/metis/GKlib/b64.c
+src/libs/ck-libs/metis/GKlib/blas.c
+src/libs/ck-libs/metis/GKlib/csr.c
+src/libs/ck-libs/metis/GKlib/evaluate.c
+src/libs/ck-libs/metis/GKlib/fkvkselect.c
+src/libs/ck-libs/metis/GKlib/fs.c
+src/libs/ck-libs/metis/GKlib/getopt.c
+src/libs/ck-libs/metis/GKlib/gkregex.c
+src/libs/ck-libs/metis/GKlib/graph.c
+src/libs/ck-libs/metis/GKlib/htable.c
+src/libs/ck-libs/metis/GKlib/io.c
+src/libs/ck-libs/metis/GKlib/itemsets.c
+src/libs/ck-libs/metis/GKlib/omp.c
+src/libs/ck-libs/metis/GKlib/pdb.c
+src/libs/ck-libs/metis/GKlib/pqueue.c
+src/libs/ck-libs/metis/GKlib/rw.c
+src/libs/ck-libs/metis/GKlib/seq.c
+src/libs/ck-libs/metis/GKlib/sort.c
+src/libs/ck-libs/metis/GKlib/string.c
+src/libs/ck-libs/metis/GKlib/tokenizer.c
+src/libs/ck-libs/metis/GKlib/util.c
+src/libs/ck-libs/metis/libmetis/compress.c
+src/libs/ck-libs/metis/libmetis/contig.c
+src/libs/ck-libs/metis/libmetis/frename.c
+src/libs/ck-libs/metis/libmetis/kmetis.c
+src/libs/ck-libs/metis/libmetis/kwayfm.c
+src/libs/ck-libs/metis/libmetis/kwayrefine.c
+src/libs/ck-libs/metis/libmetis/mesh.c
+src/libs/ck-libs/metis/libmetis/meshpart.c
+src/libs/ck-libs/metis/libmetis/minconn.c
+src/libs/ck-libs/metis/libmetis/mmd.c
+src/libs/ck-libs/metis/libmetis/ometis.c
+src/libs/ck-libs/metis/libmetis/parmetis.c
+src/libs/ck-libs/metis/libmetis/stat.c
+src/libs/ck-libs/tcharm/compat_es.c
+src/libs/ck-libs/tcharm/compat_funs.c
+src/libs/ck-libs/tcharm/compat_fus.c
+src/libs/ck-libs/tcharm/compat_ns.c
+src/libs/ck-libs/tcharm/compat_regmm.c
+src/libs/ck-libs/tcharm/compat_uns.c
+src/libs/ck-libs/tcharm/compat_us.c
+src/libs/ck-libs/tcharm/tcharm.C
+src/libs/ck-libs/tcharm/tcharmmain.C
+src/util/ckdll.C
+src/util/ckimage.C
+src/util/ckregex.C
+src/util/cmirdmautils.C
+src/util/crc32.C
+src/util/pup_cmialloc.C
+src/util/pup_paged.C
+src/util/pup_toNetwork4.C</pre>
+<h2>Tests that ran nothing</h2>
+<p>A passing <code>make test</code> run that wrote no profile: the target started no program, or testrun skipped every run for this process count. These pass in CI without testing anything.</p>
+<table>
+<tr><th>tier</th><th>directory</th><th>run</th><th>reason</th></tr>
+<tr><td>ci</td><td>tests/charm++/cxx_standard</td><td>run1p</td><td>ran nothing: the test target started no program</td></tr>
+<tr><td>ci</td><td>tests/charm++/cxx_standard</td><td>run2p</td><td>ran nothing: the test target started no program</td></tr>
+<tr><td>ci</td><td>tests/charm++/dynamic_insertion_deletion</td><td>run2p</td><td>ran nothing: testrun skipped every run (PEs not divisible by 2)</td></tr>
+<tr><td>ci</td><td>tests/util/rangeheap</td><td>run1p</td><td>ran nothing: the test target started no program</td></tr>
+<tr><td>ci</td><td>tests/util/rangeheap</td><td>run2p</td><td>ran nothing: the test target started no program</td></tr>
+<tr><td>ci</td><td>tests/util/gpu_rows</td><td>run1p</td><td>ran nothing: the test target started no program</td></tr>
+<tr><td>ci</td><td>tests/util/gpu_rows</td><td>run2p</td><td>ran nothing: the test target started no program</td></tr>
+<tr><td>ci</td><td>examples/charm++/shrink_expand</td><td>run2p</td><td>ran nothing: the test target started no program</td></tr>
+<tr><td>all</td><td>tests/charm++/collide</td><td>run1p</td><td>ran nothing: the test target started no program</td></tr>
+<tr><td>all</td><td>tests/charm++/collide</td><td>run2p</td><td>ran nothing: the test target started no program</td></tr>
+<tr><td>all</td><td>tests/campi</td><td>run1p</td><td>ran nothing: the test target started no program</td></tr>
+<tr><td>all</td><td>tests/campi</td><td>run2p</td><td>ran nothing: the test target started no program</td></tr>
+</table>
+<h2>Test outcomes</h2>
+<p>Outcome (wall seconds). A run that fails or times out writes no profile, so its partial execution is not counted.</p>
+<h3>Tier ci (90 directories)</h3>
+<table>
+<tr><th>directory</th><th>build</th><th>run1p</th><th>run2p</th><th>note</th></tr>
+<tr><td>tests/charm++/megatest</td><td>ok (66)</td><td>pass (2)</td><td>pass (6)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/simplearrayhello</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>tests/charm++/cxx_standard</td><td>ok (0)</td><td>pass (0)</td><td>pass (0)</td><td>run1p: ran nothing: the test target started no program; run2p: ran nothing: the test target started no program</td></tr>
+<tr><td>tests/charm++/ckdyn</td><td>ok (7)</td><td>pass (7)</td><td>pass (17)</td><td></td></tr>
+<tr><td>tests/charm++/anytime_migration</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/sdag</td><td>ok (5)</td><td>pass (2)</td><td>pass (3)</td><td></td></tr>
+<tr><td>tests/charm++/amr_1d_simple</td><td>ok (4)</td><td>pass (0)</td><td>pass (3)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/dynamic_insertion</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>tests/charm++/dynamic_insertion_deletion</td><td>ok (4)</td><td>pass (0)</td><td>pass (0)</td><td>run2p: ran nothing: testrun skipped every run (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/member_insert</td><td>ok (4)</td><td>pass (2)</td><td>pass (4)</td><td></td></tr>
+<tr><td>tests/charm++/objid_insert</td><td>ok (4)</td><td>pass (2)</td><td>pass (9)</td><td></td></tr>
+<tr><td>tests/charm++/objid_wide</td><td>ok (5)</td><td>pass (24)</td><td>pass (48)</td><td></td></tr>
+<tr><td>tests/charm++/objid_migrate6</td><td>ok (5)</td><td>pass (1)</td><td>pass (7)</td><td></td></tr>
+<tr><td>tests/charm++/objid_loctable</td><td>ok (4)</td><td>pass (1)</td><td>pass (4)</td><td></td></tr>
+<tr><td>tests/charm++/objid_recreate</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/objid_detour</td><td>ok (4)</td><td>pass (1)</td><td>pass (2)</td><td></td></tr>
+<tr><td>tests/charm++/objid_heldmsg</td><td>ok (5)</td><td>pass (3)</td><td>pass (8)</td><td></td></tr>
+<tr><td>tests/charm++/objid_bindasync</td><td>ok (4)</td><td>pass (1)</td><td>pass (9)</td><td></td></tr>
+<tr><td>tests/charm++/objid_boundmany</td><td>ok (4)</td><td>pass (5)</td><td>pass (13)</td><td></td></tr>
+<tr><td>tests/charm++/objid_homebuffer</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>tests/charm++/io_sessions</td><td>ok (5)</td><td>pass (7)</td><td>pass (10)</td><td></td></tr>
+<tr><td>tests/charm++/io_post_tag</td><td>ok (4)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/io_serveread</td><td>ok (4)</td><td>pass (4)</td><td>pass (18)</td><td></td></tr>
+<tr><td>tests/charm++/groupdep_creator</td><td>ok (4)</td><td>pass (1)</td><td>pass (6)</td><td></td></tr>
+<tr><td>tests/charm++/objid_boundrecreate</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/anytime_bcastred</td><td>ok (4)</td><td>pass (1)</td><td>pass (4)</td><td></td></tr>
+<tr><td>tests/charm++/objloads</td><td>ok (4)</td><td>pass (12)</td><td>pass (14)</td><td></td></tr>
+<tr><td>tests/charm++/delegation/multicast</td><td>ok (4)</td><td>pass (1)</td><td>pass (4)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/delegation/1darray</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/atsync_reduction</td><td>ok (5)</td><td>pass (3)</td><td>pass (21)</td><td></td></tr>
+<tr><td>tests/charm++/migrate_hooks</td><td>ok (5)</td><td>pass (1)</td><td>pass (4)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/threaded_redn</td><td>ok (4)</td><td>pass (1)</td><td>pass (2)</td><td></td></tr>
+<tr><td>tests/charm++/bcast_copies</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/reduction_migrate_ahead</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/reduction_empty_kid</td><td>ok (4)</td><td>pass (1)</td><td>pass (13)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/bound_destroy</td><td>ok (5)</td><td>pass (0)</td><td>pass (8)</td><td></td></tr>
+<tr><td>tests/charm++/reduction_while_inserting</td><td>ok (4)</td><td>pass (1)</td><td>pass (5)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/immigrate_before_array</td><td>ok (5)</td><td>pass (5)</td><td>pass (5)</td><td></td></tr>
+<tr><td>tests/charm++/bcast_epoch_wrap</td><td>ok (4)</td><td>pass (8)</td><td>pass (20)</td><td></td></tr>
+<tr><td>tests/charm++/section_migrate</td><td>ok (5)</td><td>pass (5)</td><td>pass (33)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/section_offhome</td><td>ok (5)</td><td>pass (2)</td><td>pass (8)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/section_proxycookie</td><td>ok (5)</td><td>pass (19)</td><td>pass (16)</td><td></td></tr>
+<tr><td>tests/charm++/section_restart</td><td>ok (4)</td><td>pass (3)</td><td>pass (7)</td><td></td></tr>
+<tr><td>tests/charm++/load_balancing/migrate_then_atsync</td><td>ok (5)</td><td>pass (6)</td><td>pass (18)</td><td></td></tr>
+<tr><td>tests/charm++/load_balancing/lbsweep</td><td>ok (6)</td><td>pass (40)</td><td>pass (177)</td><td></td></tr>
+<tr><td>tests/charm++/load_balancing/meta_lb_test</td><td>ok (5)</td><td>pass (5)</td><td>pass (36)</td><td></td></tr>
+<tr><td>tests/charm++/load_balancing/async_arrival</td><td>ok (5)</td><td>pass (10)</td><td>pass (79)</td><td></td></tr>
+<tr><td>tests/charm++/load_balancing/ckpt_async</td><td>ok (5)</td><td>pass (2)</td><td>pass (20)</td><td></td></tr>
+<tr><td>tests/charm++/load_balancing/model_load</td><td>ok (5)</td><td>pass (51)</td><td>pass (34)</td><td></td></tr>
+<tr><td>tests/charm++/load_balancing/resume_once</td><td>ok (6)</td><td>pass (9)</td><td>pass (15)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/load_balancing/array_destroy</td><td>ok (5)</td><td>pass (6)</td><td>pass (8)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/xarray_section_reduction</td><td>ok (5)</td><td>pass (1)</td><td>pass (5)</td><td></td></tr>
+<tr><td>tests/charm++/jacobi3d-coro</td><td>ok (6)</td><td>pass (2)</td><td>pass (8)</td><td></td></tr>
+<tr><td>tests/charm++/ckcoro</td><td>ok (15)</td><td>pass (2)</td><td>pass (10)</td><td></td></tr>
+<tr><td>tests/charm++/sparse-coro</td><td>ok (6)</td><td>pass (0)</td><td>pass (3)</td><td></td></tr>
+<tr><td>tests/charm++/ckpt_restart</td><td>ok (14)</td><td>pass (11)</td><td>pass (19)</td><td></td></tr>
+<tr><td>tests/charm++/ckpt_inflight</td><td>ok (4)</td><td>pass (4)</td><td>pass (15)</td><td></td></tr>
+<tr><td>tests/charm++/restart_manual_lb</td><td>ok (5)</td><td>pass (2)</td><td>pass (13)</td><td></td></tr>
+<tr><td>tests/charm++/arraymap_insert_abort</td><td>ok (4)</td><td>pass (1)</td><td>pass (10)</td><td></td></tr>
+<tr><td>tests/charm++/qd</td><td>ok (11)</td><td>pass (6)</td><td>pass (13)</td><td></td></tr>
+<tr><td>tests/charm++/within_node_bcast</td><td>ok (4)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/nodegroup_lookup</td><td>ok (5)</td><td>pass (1)</td><td>pass (3)</td><td></td></tr>
+<tr><td>tests/charm++/nodegroup_section_multi</td><td>ok (4)</td><td>pass (6)</td><td>pass (9)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/zerocopy_with_qd</td><td>ok (4)</td><td>pass (7)</td><td>pass (9)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/direct_api</td><td>ok (4)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/large_bcast</td><td>ok (4)</td><td>pass (2)</td><td>pass (5)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/bcast_nonzero_root</td><td>ok (4)</td><td>pass (5)</td><td>pass (7)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/dereg_and_nodereg</td><td>ok (4)</td><td>pass (1)</td><td>pass (3)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/zc_post_async</td><td>ok (41)</td><td>pass (18)</td><td>pass (40)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/zerocopy/pup_buffer</td><td>ok (5)</td><td>pass (5)</td><td>pass (4)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/pup_buffer_empty</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/chare_post</td><td>ok (5)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/zc_send_noleak</td><td>ok (4)</td><td>pass (1)</td><td>pass (2)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/zc_post_noleak</td><td>ok (5)</td><td>pass (3)</td><td>pass (3)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/zc_post_demand</td><td>ok (5)</td><td>pass (0)</td><td>pass (4)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/readonly_zc</td><td>ok (4)</td><td>pass (18)</td><td>pass (18)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/zc_post_rules</td><td>ok (7)</td><td>pass (35)</td><td>pass (58)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/zc_bcast_abort</td><td>ok (4)</td><td>pass (6)</td><td>pass (9)</td><td></td></tr>
+<tr><td>tests/charm++/bcast_zcpup</td><td>ok (4)</td><td>pass (0)</td><td>pass (3)</td><td></td></tr>
+<tr><td>tests/charm++/proxy_delctor</td><td>ok (4)</td><td>pass (0)</td><td>pass (3)</td><td></td></tr>
+<tr><td>tests/charm++/bcast_priority</td><td>ok (4)</td><td>pass (1)</td><td>pass (3)</td><td></td></tr>
+<tr><td>tests/util/rangeheap</td><td>ok (1)</td><td>pass (0)</td><td>pass (0)</td><td>run1p: ran nothing: the test target started no program; run2p: ran nothing: the test target started no program</td></tr>
+<tr><td>tests/util/gpu_rows</td><td>ok (0)</td><td>pass (1)</td><td>pass (0)</td><td>run1p: ran nothing: the test target started no program; run2p: ran nothing: the test target started no program</td></tr>
+<tr><td>tests/charm++/persistent</td><td>ok (72)</td><td>TIMEOUT (300)</td><td>TIMEOUT (300)</td><td>run1p: region_errors past_piece passed (exit 134); run2p: Reconverse&gt; Warning: 2 of 2 processes may lock at most 8192 KB of memory (ulimit -l; first on runnervmee2he), less than the 524288 KB LCI registers for its packets over InfiniBand or RoCE. LCI runs ov</td></tr>
+<tr><td>tests/charm++/array_destroy_qd</td><td>ok (5)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/expedited_self</td><td>ok (5)</td><td>pass (0)</td><td>pass (3)</td><td></td></tr>
+<tr><td>tests/charm++/rescale</td><td>ok (12)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/shrink_expand</td><td>ok (5)</td><td>pass (0)</td><td>pass (0)</td><td>run2p: ran nothing: the test target started no program</td></tr>
+<tr><td>examples/charm++/user-driven-interop</td><td>ok (9)</td><td>pass (3)</td><td>pass (4)</td><td></td></tr>
+<tr><td>examples/charm++/hello/local</td><td>ok (4)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+</table>
+<p>Counts: build ok: 90, run1p TIMEOUT: 1, run1p pass: 89, run2p TIMEOUT: 1, run2p pass: 89</p>
+<h3>Tier all (34 directories)</h3>
+<table>
+<tr><th>directory</th><th>build</th><th>run1p</th><th>run2p</th><th>note</th></tr>
+<tr><td>tests/util</td><td>ok (1)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/alignment</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/migratable_threads</td><td>ok (4)</td><td>pass (1)</td><td>pass (0)</td><td></td></tr>
+<tr><td>tests/charm++/provisioning</td><td>ok (4)</td><td>pass (0)</td><td>pass (0)</td><td></td></tr>
+<tr><td>tests/charm++/load_balancing/lb_test</td><td>ok (8)</td><td>pass (1)</td><td>pass (4)</td><td></td></tr>
+<tr><td>tests/charm++/load_balancing/periodic_lb_broadcast_test</td><td>ok (5)</td><td>pass (1)</td><td>pass (2)</td><td></td></tr>
+<tr><td>tests/charm++/load_balancing/lb_userdata_test</td><td>ok (6)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/load_balancing/memcontract</td><td>ok (5)</td><td>pass (0)</td><td>pass (0)</td><td></td></tr>
+<tr><td>tests/charm++/ckAllocSysMsgTest</td><td>ok (4)</td><td>pass (2)</td><td>pass (5)</td><td></td></tr>
+<tr><td>tests/charm++/method_templates</td><td>ok (6)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/demand_creation</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/createhere_race</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>tests/charm++/startupTest</td><td>ok (5)</td><td>pass (6)</td><td>pass (8)</td><td></td></tr>
+<tr><td>tests/charm++/topology</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/io</td><td>ok (4)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/sparse</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/reductionTesting/reductionTesting1D</td><td>ok (6)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/reductionTesting/reductionTesting2D</td><td>ok (6)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/reductionTesting/reductionTesting3D</td><td>ok (7)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/partitions</td><td>ok (4)</td><td>pass (2)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/charmxi_parsing</td><td>ok (20)</td><td>pass (1)</td><td>pass (7)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/nocopy_empty</td><td>ok (4)</td><td>pass (3)</td><td>pass (3)</td><td></td></tr>
+<tr><td>tests/charm++/zerocopy/zc_post_exclusive</td><td>ok (4)</td><td>pass (1)</td><td>pass (2)</td><td></td></tr>
+<tr><td>tests/charm++/periodic</td><td>ok (4)</td><td>pass (6)</td><td>pass (7)</td><td></td></tr>
+<tr><td>tests/charm++/bombard</td><td>ok (4)</td><td>pass (1)</td><td>pass (3)</td><td></td></tr>
+<tr><td>tests/charm++/varTRAM</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/amr_1d_random</td><td>ok (5)</td><td>pass (1)</td><td>pass (2)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>tests/charm++/unbounded_migration</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/objid_home</td><td>ok (5)</td><td>FAIL(rc=2) (0)</td><td>FAIL(rc=2) (3)</td><td>run1p: /usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/stl_vector.h:1263: reference std::vector&lt;long&gt;::operator[](size_type) [_Tp = long, _Alloc = std::allocator&lt;long&gt;]: Assertion '__n &lt; thi; run2p: Reconverse&gt; Warning: 2 of 2 processes may lock at most 8192 KB of memory (ulimit -l; first on runnervmee2he), less than the 524288 KB LCI registers for its packets over InfiniBand or RoCE. LCI runs ov</td></tr>
+<tr><td>tests/charm++/objid_sections</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>tests/charm++/objid_bound</td><td>ok (6)</td><td>pass (0)</td><td>pass (4)</td><td></td></tr>
+<tr><td>tests/charm++/objid_tranche</td><td>ok (5)</td><td>pass (0)</td><td>pass (5)</td><td></td></tr>
+<tr><td>tests/charm++/collide</td><td>ok (0)</td><td>pass (0)</td><td>pass (0)</td><td>run1p: ran nothing: the test target started no program; run2p: ran nothing: the test target started no program</td></tr>
+<tr><td>tests/campi</td><td>ok (0)</td><td>pass (0)</td><td>pass (0)</td><td>run1p: ran nothing: the test target started no program; run2p: ran nothing: the test target started no program</td></tr>
+</table>
+<p>Counts: build ok: 34, run1p FAIL: 1, run1p pass: 33, run2p FAIL: 1, run2p pass: 33</p>
+<p>Directories with a test target that no aggregator Makefile reaches (not run in tier all): tests/campi/abort, tests/campi/calls, tests/campi/comms, tests/campi/jacobi3d, tests/campi/migrate, tests/campi/neighbor, tests/campi/pingpong, tests/campi/until, tests/charm++/cuda/d2dtest, tests/charm++/cuda/gpumapnone, tests/charm++/cuda/gpumigrate, tests/charm++/cuda/gputrace, tests/charm++/cuda/hapitest, tests/charm++/cuda/migmanifest, tests/charm++/cuda/persistent, tests/charm++/load_balancing/lb_test/predictor, tests/charm++/memckpt_rollback, tests/charm++/mpi-interop, tests/charm++/python, tests/charm++/randomTRAM3D, tests/charm++/zerocopy/large_p2p</p>
+<h3>Tier ex (83 directories)</h3>
+<table>
+<tr><th>directory</th><th>build</th><th>run1p</th><th>run2p</th><th>note</th></tr>
+<tr><td>examples/charm++/allGather</td><td>ok (5)</td><td>pass (13)</td><td>pass (17)</td><td>run2p: testrun skipped some runs (PEs not divisible by 2)</td></tr>
+<tr><td>examples/charm++/allToAll</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/array_map</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/ckcallback</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/cksequence</td><td>ok (4)</td><td>pass (1)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/completion</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/fib</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/fib-coro</td><td>ok (5)</td><td>pass (1)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/groupsection</td><td>ok (4)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/heat1d-coro</td><td>ok (6)</td><td>pass (0)</td><td>pass (4)</td><td></td></tr>
+<tr><td>examples/charm++/hello/3darray</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/hello/fancyarray</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/hello/darray</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/hello/dgroup</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/hello/group</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/hello/stl_array</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/hello/sdag</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/hello/4darray</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/hello/nodegroup</td><td>ok (4)</td><td>pass (1)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/hello/1darray</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/hello/xarraySection</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/immediateEntryMethod</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/integrate</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/integratePUPable</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/integrateArray</td><td>ok (4)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/jacobi2d-1d-decomposition</td><td>ok (4)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/jacobi2d-2d-decomposition</td><td>ok (5)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/jacobi3d-2d-decomposition</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/kmeans</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/leanmd</td><td>ok (9)</td><td>pass (21)</td><td>pass (4)</td><td></td></tr>
+<tr><td>examples/charm++/leanmd-coro</td><td>ok (13)</td><td>pass (53)</td><td>pass (18)</td><td></td></tr>
+<tr><td>examples/charm++/load_balancing/hello</td><td>ok (4)</td><td>pass (3)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/load_balancing/stencil3d</td><td>ok (6)</td><td>pass (19)</td><td>pass (15)</td><td></td></tr>
+<tr><td>examples/charm++/load_balancing/kNeighbor</td><td>ok (5)</td><td>pass (1)</td><td>pass (9)</td><td></td></tr>
+<tr><td>examples/charm++/load_balancing/predict_load</td><td>ok (5)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/manyToMany</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/matmul</td><td>ok (5)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/matmul-coro</td><td>ok (5)</td><td>pass (1)</td><td>pass (4)</td><td></td></tr>
+<tr><td>examples/charm++/namespace</td><td>ok (9)</td><td>pass (0)</td><td>pass (0)</td><td></td></tr>
+<tr><td>examples/charm++/piArray</td><td>ok (4)</td><td>pass (1)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/PUP/STLPUP</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/PUP/HeapPUP</td><td>ok (4)</td><td>pass (0)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/PUP/seekBlock</td><td>ok (4)</td><td>pass (0)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/PUP/pupDisk</td><td>ok (4)</td><td>pass (0)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/PUP</td><td>ok (4)</td><td>pass (0)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/NQueen</td><td>ok (12)</td><td>pass (9)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/reductions/simple_reduction</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/reductions/typed_reduction</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/reductions/allReduce</td><td>ok (4)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/ring</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/rings</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/speeds</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/sync_square</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/threaded_ring</td><td>ok (4)</td><td>pass (0)</td><td>pass (0)</td><td></td></tr>
+<tr><td>examples/charm++/TRAM/aggregateRandomAccessArray</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/TRAM/aggregateRandomAccessGroup</td><td>ok (5)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/direct_api/unreg/simple_get</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/direct_api/unreg/simple_put</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/direct_api/unreg/get_put_pingpong</td><td>ok (4)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/direct_api/prereg/simple_get</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/direct_api/prereg/simple_put</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/direct_api/prereg/get_put_pingpong</td><td>ok (5)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/direct_api/reg/simple_get</td><td>ok (4)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/direct_api/reg/simple_put</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/direct_api/reg/get_put_pingpong</td><td>ok (4)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/direct_api/misc/zcpy_immediate</td><td>ok (4)</td><td>pass (0)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_api/unreg/simpleZeroCopy</td><td>ok (5)</td><td>pass (1)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_api/unreg/stencil3d</td><td>ok (5)</td><td>pass (8)</td><td>pass (9)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_api/prereg/simpleZeroCopy</td><td>ok (5)</td><td>pass (0)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_api/prereg/stencil3d</td><td>ok (5)</td><td>pass (9)</td><td>pass (9)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_api/reg/simpleZeroCopy</td><td>ok (5)</td><td>pass (1)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_api/reg/stencil3d</td><td>ok (5)</td><td>pass (9)</td><td>pass (8)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_api/misc/simpleVec</td><td>ok (4)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_bcast_api/unreg/simpleBcast</td><td>ok (5)</td><td>pass (1)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_bcast_api/prereg/simpleBcast</td><td>ok (5)</td><td>pass (1)</td><td>pass (4)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_bcast_api/reg/simpleBcast</td><td>ok (5)</td><td>pass (1)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_post_api/unreg/simpleZeroCopy</td><td>ok (5)</td><td>pass (1)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_post_api/prereg/simpleZeroCopy</td><td>ok (5)</td><td>pass (0)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_post_api/prereg/nodegroupTest</td><td>ok (5)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_post_api/reg/simpleZeroCopy</td><td>ok (6)</td><td>pass (0)</td><td>pass (3)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_post_api/reg/nodegroupTest</td><td>ok (5)</td><td>pass (1)</td><td>pass (1)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/entry_method_post_api/reg/multiplePostedBuffers</td><td>ok (5)</td><td>pass (1)</td><td>pass (2)</td><td></td></tr>
+<tr><td>examples/charm++/zerocopy/large_readonly</td><td>ok (5)</td><td>pass (1)</td><td>pass (3)</td><td></td></tr>
+</table>
+<p>Counts: build ok: 83, run1p pass: 83, run2p pass: 83</p>
+<p>Directories with a test target that no aggregator Makefile reaches (not run in tier ex): examples/ParFUM, examples/ParFUM/2Dexample, examples/ParFUM/TOPS_simple2D, examples/ParFUM/billion2D, examples/ParFUM/globalExample, examples/ParFUM/simple2D, examples/charm++/AMPI-interop, examples/charm++/PICS/ping, examples/charm++/TRAM/randomAccessArray, examples/charm++/TRAM/randomAccessGroup, examples/charm++/arraysection, examples/charm++/ckloop/simpleLoopBench, examples/charm++/cuda, examples/charm++/cuda/busywait, examples/charm++/cuda/gpudirect, examples/charm++/cuda/gpudirect/chantest, examples/charm++/cuda/gpudirect/jacobi2d, examples/charm++/cuda/gpudirect/jacobi2d-imbalance, examples/charm++/cuda/gpudirect/jacobi3d, examples/charm++/cuda/gpudirect/sdag, examples/charm++/cuda/gpudirect/verify, examples/charm++/cuda/hello, examples/charm++/cuda/matmul, examples/charm++/cuda/mempool, examples/charm++/cuda/qdtest, examples/charm++/cuda/resume_thread, examples/charm++/cuda/stencil2d, examples/charm++/cuda/vecadd, examples/charm++/f90charm, examples/charm++/f90charm/hello, examples/charm++/f90charm/hello2D, examples/charm++/f90charm/ldbDemo, examples/charm++/f90charm/ldbRedDemo, examples/charm++/f90charm/sdag-case, examples/charm++/future, examples/charm++/hello/1darraymsg, examples/charm++/hello/3dmultiarrays, examples/charm++/hello/dllarray, examples/charm++/lvServer, examples/charm++/mpi-charmcollide, examples/charm++/mpi-coexist, examples/charm++/openmp/simpleLoopBench, examples/charm++/shared_runtimes/kokkos/hello, examples/charm++/shared_runtimes/kokkos/vecadd, examples/charm++/shared_runtimes/openmp-offload/vecadd, examples/charm++/shared_runtimes/raja/hello, examples/charm++/shared_runtimes/raja/vecadd, examples/charm++/whenidle, examples/multiphaseSharedArrays, examples/multiphaseSharedArrays/matmul</p>
+<h2>Excluded directories (coverage/exclude.txt)</h2>
+<pre>tests/ampi              # needs ./build AMPI: the charm++ target builds no ampicxx
+examples/ampi           # needs ./build AMPI: no ampicxx
+examples/collide        # needs ./build LIBS (collidecharm.h, libmodulecollidecharm) and AMPI (collidethread)
+tests/charm++/longIdle  # does not build: reconverse has no CcdCallOnConditionOnPE (RECONVERSE_NA in tests/charm++/Makefile)
+tests/charm++/io_read   # SIGSEGV with 1 and with 2 processes
+examples/charm++/zerocopy/entry_method_post_api/unreg/nodegroupTest  # its test always runs 2 processes; unregistered zerocopy across processes aborts with &quot;Network completion failed for peer rank 0&quot;</pre>
+<h2>Notes</h2>
+<ul>
+<li>ci: llvm-cov warned that 27179 functions have mismatched data. Expected: every test defines its own <code>main</code> and handlers under common names, and header inlines exist in several binaries. To see which: <code>llvm-profdata show --all-functions &lt;profdata&gt; | grep ':$' | sort | uniq -d</code>.</li>
+<li>ci+all: llvm-cov warned that 27424 functions have mismatched data. Expected: every test defines its own <code>main</code> and handlers under common names, and header inlines exist in several binaries. To see which: <code>llvm-profdata show --all-functions &lt;profdata&gt; | grep ':$' | sort | uniq -d</code>.</li>
+<li>ci+all+ex: llvm-cov warned that 29091 functions have mismatched data. Expected: every test defines its own <code>main</code> and handlers under common names, and header inlines exist in several binaries. To see which: <code>llvm-profdata show --all-functions &lt;profdata&gt; | grep ':$' | sort | uniq -d</code>.</li>
+<li>Denominators move between configurations (header instantiations, build options, which binaries were built), so compare percentages loosely and covered-line counts of one file where it matters.</li>
+<li>Files: report/&lt;label&gt;.profdata, report/&lt;label&gt;-report.txt (llvm-cov report, unmapped paths), report/&lt;label&gt;-summary.json, report/&lt;label&gt;.lcov, report/objects.txt, results-&lt;tier&gt;.tsv, vacuous-&lt;tier&gt;.tsv, logs/&lt;tier&gt;/.</li>
+</ul>
+</body></html>

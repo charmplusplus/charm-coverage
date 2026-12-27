@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-27-319b290bdc",
+  "date": "2026-12-27 12:23:57 UTC",
+  "charm": "319b290bdc",
+  "reconverse": "abf07cb11c",
+  "shapes": "1 2",
+  "compiler": "/usr/bin/clang++ (Ubuntu clang version 21.1.8 (6ubuntu1))",
+  "run_url": "https://github.com/charmplusplus/charm/actions/runs/52107568017",
+  "html": true,
+  "headline": {
+   "charm_all": {
+    "ci": {
+     "lines": "45.6%",
+     "functions": "28.1%",
+     "regions": "44.2%",
+     "lines_covered": "50936 / 111789"
+    },
+    "ci+all": {
+     "lines": "46.8%",
+     "functions": "29.3%",
+     "regions": "45.4%",
+     "lines_covered": "52295 / 111836"
+    },
+    "ci+all+ex": {
+     "lines": "47.8%",
+     "functions": "31.4%",
+     "regions": "46.0%",
+     "lines_covered": "53418 / 111836"
+    }
+   },
+   "charm_hand": {
+    "ci": {
+     "lines": "59.0%",
+     "functions": "31.7%",
+     "regions": "52.2%",
+     "lines_covered": "37586 / 63701"
+    },
+    "ci+all": {
+     "lines": "60.5%",
+     "functions": "33.3%",
+     "regions": "53.4%",
+     "lines_covered": "38566 / 63748"
+    },
+    "ci+all+ex": {
+     "lines": "61.3%",
+     "functions": "35.7%",
+     "regions": "53.9%",
+     "lines_covered": "39052 / 63748"
+    }
+   },
+   "reconverse": {
+    "ci": {
+     "lines": "42.3%",
+     "functions": "46.7%",
+     "regions": "46.3%",
+     "lines_covered": "5995 / 14158"
+    },
+    "ci+all": {
+     "lines": "43.3%",
+     "functions": "48.2%",
+     "regions": "47.3%",
+     "lines_covered": "6132 / 14158"
+    },
+    "ci+all+ex": {
+     "lines": "43.6%",
+     "functions": "48.5%",
+     "regions": "47.4%",
+     "lines_covered": "6167 / 14158"
+    }
+   }
+  }
+ },
+ {
   "id": "2026-12-20-343bc57e73",
   "date": "2026-12-20 11:27:24 UTC",
   "charm": "343bc57e73",
@@ -511,7 +583,7 @@
   "shapes": "1 2",
   "compiler": "/usr/bin/clang++ (Ubuntu clang version 18.1.3 (1ubuntu1))",
   "run_url": "https://github.com/charmplusplus/charm/actions/runs/41305750016",
-  "html": true,
+  "html": false,
   "headline": {
    "charm_all": {
     "ci": {
